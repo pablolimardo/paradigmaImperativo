@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumen 1° Trimestre: Paradigma Estructural · Taller de Programación 3°</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #21262d;
+  --primary: #2ea043;
+  --primary-dim: #1a7f37;
+  --text: #e6edf3;
+  --text-dim: #7d8590;
+  --accent: #f778ba;
+  --warning: #fbbf24;
+  --code-bg: #0d1117;
+  --error: #ef4444;
+  --success: #10b981;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface-2: #eaeef2;
+  --primary: #2ea043;
+  --primary-dim: #1a7f37;
+  --text: #24292f;
+  --text-dim: #57606a;
+  --accent: #d63384;
+  --warning: #f59e0b;
+  --code-bg: #f6f8fa;
+  --error: #dc2626;
+  --success: #059669;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header {
+  background: linear-gradient(135deg, #1a7f37, #2ea043);
+  padding: 40px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 40px rgba(46, 160, 67, 0.3);
+}
+
+h1 {
+  font-size: 2.5em;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: white;
+}
+
+.subtitle {
+  font-size: 1.2em;
+  color: rgba(255,255,255,0.95);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.meta {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.badge {
+  background: rgba(255,255,255,0.2);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9em;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+.nav {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 100;
+}
+
+.nav-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.nav-btn:hover {
+  transform: translateY(-2px);
+}
+
+.theme-btn {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.section {
+  background: var(--surface);
+  padding: 35px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+  border: 2px solid var(--surface-2);
+}
+
+.section-title {
+  font-size: 1.8em;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.intro-box {
+  background: linear-gradient(135deg, rgba(46, 160, 67, 0.15), rgba(46, 160, 67, 0.05));
+  padding: 25px;
+  border-radius: 12px;
+  border-left: 4px solid var(--primary);
+  margin: 20px 0;
+  font-size: 1.05em;
+  line-height: 1.8;
+}
+
+.code-block {
+  background: var(--code-bg);
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid var(--surface-2);
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+.code-header {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--primary);
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--surface-2);
+}
+
+pre {
+  margin: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9em;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.card {
+  background: var(--surface-2);
+  padding: 25px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+}
+
+.card:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+}
+
+.card-title {
+  font-size: 1.3em;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.table-responsivo {
+  width: 100%;
+  margin: 20px 0;
+  border-collapse: collapse;
+  background: var(--surface-2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table-responsivo th {
+  background: var(--primary-dim);
+  color: white;
+  padding: 15px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.table-responsivo td {
+  padding: 15px;
+  border-bottom: 1px solid var(--surface);
+}
+
+.table-responsivo tr:hover {
+  background: rgba(46, 160, 67, 0.1);
+}
+
+.quiz {
+  background: var(--surface-2);
+  padding: 20px;
+  border-radius: 12px;
+  margin: 15px 0;
+  border-left: 4px solid var(--accent);
+}
+
+.quiz-pregunta {
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+  font-size: 1.05em;
+}
+
+.quiz-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-left: 20px;
+}
+
+.opcion {
+  padding: 10px;
+  background: var(--surface);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.opcion:hover {
+  background: rgba(46, 160, 67, 0.2);
+}
+
+.opcion.correcta {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--success);
+  font-weight: 600;
+}
+
+.opcion.incorrecta {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--error);
+}
+
+.tip {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(251, 191, 36, 0.05));
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+  border-left: 4px solid var(--warning);
+}
+
+.tip-title {
+  font-weight: 700;
+  color: var(--warning);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.conceptos-clave {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.concepto {
+  background: var(--surface-2);
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid var(--primary-dim);
+}
+
+.concepto-titulo {
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 10px;
+  font-size: 1.1em;
+}
+
+.concepto-def {
+  color: var(--text-dim);
+  font-size: 0.95em;
+  line-height: 1.7;
+}
+
+.highlight {
+  background: rgba(46, 160, 67, 0.2);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+footer {
+  text-align: center;
+  margin-top: 50px;
+  padding: 30px;
+  background: var(--surface);
+  border-radius: 16px;
+  color: var(--text-dim);
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: 1.8em; }
+  .section { padding: 20px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .nav { position: static; margin-bottom: 20px; flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <button class="nav-btn theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Claro</button>
+  <button class="nav-btn" onclick="window.print()">🖨️ Imprimir</button>
+</div>
+
+<div class="container">
+
+<header>
+  <h1>📚 Resumen: 1° Trimestre</h1>
+  <div class="subtitle">Paradigma Estructural Imperativo</div>
+  <div class="meta">
+    <div class="badge">🐍 Python</div>
+    <div class="badge">📖 Repaso Completo</div>
+    <div class="badge">🎯 Para Estudiar</div>
+  </div>
+</header>
+
+<!-- ============================================ -->
+<!-- ¿QUÉ APRENDIMOS? -->
+<!-- ============================================ -->
+
+<div class="section">
+  <div class="section-title">🎓 ¿Qué Aprendimos en el 1° Trimestre?</div>
+
+  <div class="intro-box">
+    En este trimestre aprendimos los <span class="highlight">fundamentos de la programación imperativa</span>: 
+    las herramientas básicas para que la computadora haga exactamente lo que le pedimos, paso a paso.
+  </div>
+
+  <div class="conceptos-clave">
+    <div class="concepto">
+      <div class="concepto-titulo">🔤 Variables</div>
+      <div class="concepto-def">Espacios de memoria para guardar datos (números, textos, verdadero/falso)</div>
+    </div>
+
+    <div class="concepto">
+      <div class="concepto-titulo">🏷️ Tipos de Datos</div>
+      <div class="concepto-def">int, float, str, bool — qué tipo de información guardás</div>
+    </div>
+
+    <div class="concepto">
+      <div class="concepto-titulo">➕ Operadores</div>
+      <div class="concepto-def">Aritméticos (+, -, *, /), comparación (==, <, >), lógicos (and, or, not)</div>
+    </div>
+
+    <div class="concepto">
+      <div class="concepto-titulo">🔀 Estructuras de Control</div>
+      <div class="concepto-def">if/elif/else para decisiones, for/while para repeticiones</div>
+    </div>
+
+    <div class="concepto">
+      <div class="concepto-titulo">📥 Entrada/Salida</div>
+      <div class="concepto-def">input() para recibir, print() para mostrar datos</div>
+    </div>
+
+    <div class="concepto">
+      <div class="concepto-titulo">🔧 Funciones</div>
+      <div class="concepto-def">Bloques reutilizables para dividir el código en partes</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- VARIABLES Y TIPOS DE DATOS -->
+<!-- ============================================ -->
+
+<div class="section">
+  <div class="section-title">🏷️ Variables y Tipos de Datos</div>
+
+  <table class="table-responsivo">
+    <thead>
+      <tr>
+        <th>Tipo</th>
+        <th>Descripción</th>
+        <th>Ejemplo</th>
+        <th>Uso</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="highlight">int</span></td>
+        <td>Números enteros</td>
+        <td><code>25, -10, 0</code></td>
+        <td>Edades, cantidades, contadores</td>
+      </tr>
+      <tr>
+        <td><span class="highlight">float</span></td>
+        <td>Números decimales</td>
+        <td><code>3.14, 22.5, -0.5</code></td>
+        <td>Temperaturas, dinero, medidas</td>
+      </tr>
+      <tr>
+        <td><span class="highlight">str</span></td>
+        <td>Textos (strings)</td>
+        <td><code>"Hola", "Python"</code></td>
+        <td>Nombres, mensajes, códigos</td>
+      </tr>
+      <tr>
+        <td><span class="highlight">bool</span></td>
+        <td>Verdadero o Falso</td>
+        <td><code>True, False</code></td>
+        <td>Condiciones, switches (ON/OFF)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="code-block">
+    <div class="code-header">🐍 Ejemplo: Declarar Variables</div>
+    <pre><code># Variables de diferentes tipos
+nombre = "Pablo"           # str
+edad = 40                  # int
+temperatura = 22.5         # float
+sistema_activo = True      # bool
+
+# Usar variables
+print(f"Me llamo {nombre} y tengo {edad} años")
+print(f"Temperatura actual: {temperatura}°C")
+if sistema_activo:
+    print("Sistema: ACTIVO")</code></pre>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- OPERADORES -->
+<!-- ============================================ -->
+
+<div class="section">
+  <div class="section-title">➕ Operadores</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">🔢 Operadores Aritméticos</div>
+      <div class="code-block">
+        <pre><code>5 + 3      # 8 (suma)
+5 - 3      # 2 (resta)
+5 * 3      # 15 (multiplicación)
+5 / 3      # 1.666... (división)
+5 // 3     # 1 (división entera)
+5 % 3      # 2 (módulo/resto)
+5 ** 3     # 125 (potencia)</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔍 Operadores de Comparación</div>
+      <div class="code-block">
+        <pre><code>5 == 5     # True (igual)
+5 != 3     # True (no igual)
+5 > 3      # True (mayor)
+5 < 3      # False (menor)
+5 >= 5     # True (mayor o igual)
+5 <= 3     # False (menor o igual)</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚡ Operadores Lógicos</div>
+      <div class="code-block">
+        <pre><code>True and True    # True
+True and False   # False
+True or False    # True
+not True         # False
+not False        # True</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🧮 Orden de Operaciones</div>
+      <div class="code-block">
+        <pre><code># PEMDAS / BODMAS
+# Paréntesis
+# Exponentes (**)
+# Multiplicación/División (*, /, //, %)
+# Suma/Resta (+, -)
+
+2 + 3 * 4      # 14 (no 20!)
+(2 + 3) * 4    # 20</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- ESTRUCTURAS DE CONTROL -->
+<!-- ============================================ -->
+
+<div class="section">
+  <div class="section-title">🔀 Estructuras de Control: IF/ELIF/ELSE</div>
+
+  <div class="intro-box">
+    Las estructuras de control te permiten que el programa tome <span class="highlight">decisiones</span>: 
+    "Si ocurre esto, haz eso. Si no, haz lo otro".
+  </div>
+
+  <div class="code-block">
+    <div class="code-header">📋 Estructura Básica: IF/ELIF/ELSE</div>
+    <pre><code>temperatura = 22
+
+if temperatura < 18:
+    print("FRIO - Encender calefactor")
+elif temperatura > 24:
+    print("CALOR - Encender ventilador")
+else:
+    print("OK - Temperatura confortable")</code></pre>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">✓ IF (Si)</div>
+      <p>Ejecuta código SI la condición es verdadera.</p>
+      <div class="code-block">
+        <pre><code>if edad >= 18:
+    print("Eres mayor")</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">↔️ ELIF (Si no, si)</div>
+      <p>Verifica otra condición si la anterior fue falsa.</p>
+      <div class="code-block">
+        <pre><code>if edad < 13:
+    print("Niño")
+elif edad < 18:
+    print("Adolescente")</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✗ ELSE (Si no)</div>
+      <p>Ejecuta código si TODAS las condiciones anteriores fueron falsas.</p>
+      <div class="code-block">
+        <pre><code>if lluvia:
+    print("Llevar paraguas")
+else:
+    print("No necesito paraguas")</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚠️ Anidado (Dentro de Dentro)</div>
+      <p>if dentro de otro if para condiciones complejas.</p>
+      <div class="code-block">
+        <pre><code>if lluvia:
+    if mucho_frio:
+        print("Abrigo + Paraguas")
+    else:
+        print("Solo Paraguas")</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- BUCLES -->
+<!-- ============================================ -->
+
+<div class="section">
+  <div class="section-title">🔁 Bucles: FOR y WHILE</div>
+
+  <div class="intro-box">
+    Los bucles permiten <span class="highlight">repetir código</span> múltiples veces sin escribirlo de nuevo.
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">🔢 FOR (Para cada)</div>
+      <p>Repite código una cantidad conocida de veces.</p>
+      <div class="code-block">
+        <pre><code># Contar del 1 al 5
+for i in range(1, 6):
+    print(i)
+
+# Recorrer una lista
+colores = ["rojo", "azul"]
+for color in colores:
+    print(color)</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">♻️ WHILE (Mientras)</div>
+      <p>Repite MIENTRAS una condición sea verdadera.</p>
+      <div class="code-block">
+        <pre><code># Contar mientras i < 5
+i = 0
+while i < 5:
+    print(i)
+    i = i + 1  # IMPORTANTE: incrementar</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <table class="table-responsivo">
+    <thead>
+      <tr>
+        <th>Característica</th>
+        <th>FOR</th>
+        <th>WHILE</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>¿Cuándo usarlo?</td>
+        <td>Sabes cuántas veces repetir</td>
+        <td>Repites MIENTRAS algo es verdadero</td>
+      </tr>
+      <tr>
+        <td>Ejemplo</td>
+        <td>Procesar 10 sensores</td>
+        <td>Preguntar hasta que diga "salir"</td>
+      </tr>
+      <tr>
+        <td>Riesgo</td>
+        <td>Bajo (tiene límite)</td>
+        <td>ALTO: bucle infinito si no incrementas</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tip">
+    <div class="tip-title">⚠️ Atención: Bucles Infinitos</div>
+    <p>
+      Si escribís <code>while True:</code> sin forma de salir, el programa se queda corriendo para siempre.
+      <br><br>
+      <strong>SIEMPRE</strong> asegurate de que el WHILE pueda terminar.
+    </p>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- ENTRADA Y SALIDA -->
+<!-- ============================================ -->
+
+<div class="section">
+  <div class="section-title">📤 Entrada y Salida: input() y print()</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">📥 input() — Recibir Datos</div>
+      <p>Pide al usuario que escriba algo.</p>
+      <div class="code-block">
+        <pre><code>nombre = input("¿Cómo te llamas? ")
+print(f"Hola {nombre}")
+
+# input() SIEMPRE retorna STR
+edad_str = input("Edad: ")
+edad = int(edad_str)  # Convertir a int</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📤 print() — Mostrar Datos</div>
+      <p>Muestra información en pantalla.</p>
+      <div class="code-block">
+        <pre><code>print("Hola Mundo")
+print(42)
+print(3.14)
+
+# f-strings (formateo)
+nombre = "Pablo"
+edad = 40
+print(f"{nombre} tiene {edad} años")</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- QUIZ DE REPASO -->
+<!-- ============================================ -->
+
+<div class="section">
+  <div class="section-title">🎯 Quiz: ¿Cuánto Recordás?</div>
+
+  <div class="quiz">
+    <div class="quiz-pregunta">1. ¿Qué tipo de dato es 3.14?</div>
+    <div class="quiz-opciones">
+      <div class="opcion">a) int</div>
+      <div class="opcion correcta">b) float ✓</div>
+      <div class="opcion">c) str</div>
+      <div class="opcion">d) bool</div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <div class="quiz-pregunta">2. ¿Cuál es el resultado de 10 % 3?</div>
+    <div class="quiz-opciones">
+      <div class="opcion">a) 3</div>
+      <div class="opcion">b) 9</div>
+      <div class="opcion correcta">c) 1 ✓</div>
+      <div class="opcion">d) 3.33</div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <div class="quiz-pregunta">3. ¿Cuándo usarías FOR en lugar de WHILE?</div>
+    <div class="quiz-opciones">
+      <div class="opcion correcta">a) Cuando sabes cuántas veces repetir ✓</div>
+      <div class="opcion">b) Cuando es un bucle infinito</div>
+      <div class="opcion">c) Cuando necesitás una condición</div>
+      <div class="opcion">d) Nunca, WHILE es mejor</div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <div class="quiz-pregunta">4. ¿Qué retorna input()?</div>
+    <div class="quiz-opciones">
+      <div class="opcion">a) int siempre</div>
+      <div class="opcion">b) float siempre</div>
+      <div class="opcion correcta">c) str siempre ✓</div>
+      <div class="opcion">d) Lo que escriba el usuario</div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <div class="quiz-pregunta">5. ¿Cuál es el resultado de True and False?</div>
+    <div class="quiz-opciones">
+      <div class="opcion incorrecta">a) True ✗</div>
+      <div class="opcion correcta">b) False ✓</div>
+      <div class="opcion">c) None</div>
+      <div class="opcion">d) Error</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- PROYECTO DEL TRIMESTRE -->
+<!-- ============================================ -->
+
+<div class="section">
+  <div class="section-title">🏆 Proyecto Integrador del 1° Trimestre</div>
+
+  <div class="intro-box">
+    Durante el trimestre hicimos un <span class="highlight">sistema de monitoreo de planta</span> 
+    que usaba TODOS los conceptos: variables, tipos, operadores, if/else, bucles, funciones.
+  </div>
+
+  <div class="code-block">
+    <div class="code-header">🏭 Estructura del Proyecto</div>
+    <pre><code># VARIABLES
+temperatura_limite = 25
+sensor_presion = 3.5
+sistema_activo = True
+
+# FUNCIONES (modularización)
+def leer_sensores():
+    """Simula lectura de sensores"""
+    return 24.5  # temperatura
+
+def evaluar_estado(temp):
+    """Decide si está OK o no"""
+    if temp > temperatura_limite:
+        return "ALERTA"
+    else:
+        return "OK"
+
+def mostrar_reporte(estado):
+    """Imprime el reporte"""
+    print(f"Estado del sistema: {estado}")
+
+# PROGRAMA PRINCIPAL (bucle)
+for hora in range(1, 9):  # Simular 8 horas
+    temp = leer_sensores()
+    estado = evaluar_estado(temp)
+    mostrar_reporte(estado)</code></pre>
+  </div>
+
+  <div class="tip">
+    <div class="tip-title">✅ Lo que Aprendiste</div>
+    <p>
+      ✓ Usar variables para guardar datos<br>
+      ✓ Comparar valores con if/else<br>
+      ✓ Repetir acciones con for/while<br>
+      ✓ Dividir en funciones<br>
+      ✓ Pensar como programador (algoritmos)
+    </p>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- PARA EL 2° TRIMESTRE -->
+<!-- ============================================ -->
+
+<div class="section">
+  <div class="section-title">🚀 Adelanto: 2° Trimestre</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">📚 Listas</div>
+      <p>Guardar múltiples valores en una sola variable.</p>
+      <div class="code-block">
+        <pre><code>temperaturas = [22, 23, 24, 25]
+for temp in temperaturas:
+    print(temp)</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔧 Paradigma Funcional</div>
+      <p>Pensar en funciones puras sin efectos secundarios.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🏛️ POO (Objetos)</div>
+      <p>Crear tipos de datos propios con clase.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎯 Algoritmos Reales</div>
+      <p>Búsqueda, ordenamiento, análisis de datos.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>Pablo Limardo · Taller de Programación · 3°1° y 3°2°</strong><br>
+  Resumen 1° Trimestre · Ciclo 2026<br><br>
+  <em>"La programación imperativa es pensar paso a paso: DO THIS, THEN DO THAT."</em>
+</footer>
+
+</div>
+
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  const isDark = html.getAttribute('data-theme') === 'light';
+  
+  if (isDark) {
+    html.removeAttribute('data-theme');
+    btn.textContent = '☀️ Claro';
+    localStorage.setItem('theme_trimestre1', 'dark');
+  } else {
+    html.setAttribute('data-theme', 'light');
+    btn.textContent = '🌙 Oscuro';
+    localStorage.setItem('theme_trimestre1', 'light');
+  }
+}
+
+if (localStorage.getItem('theme_trimestre1') === 'light') {
+  document.documentElement.setAttribute('data-theme', 'light');
+  document.getElementById('themeBtn').textContent = '🌙 Oscuro';
+}
+</script>
+
+</body>
+</html>
